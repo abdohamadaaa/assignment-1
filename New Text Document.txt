@@ -1,0 +1,376 @@
+Part1:
+
+
+1. Convert the string "123" to a number and add 7.
+  • Output Example: 130
+ANS: 
+public class StringToIntExample {
+    public static void main(String[] args) {
+       
+        String numberStr = "123";
+        
+        
+        int number = Integer.parseInt(numberStr);
+        
+       
+        System.out.println("String value: " + numberStr);
+        System.out.println("Integer value: " + number);
+        System.out.println("Integer value + 7: " + (number + 7));
+    }
+}
+
+*************************************************************************************************************************************************************************************************
+
+2. Check if the given variable is falsy and return "Invalid" if it is.
+  • Input Example: 0
+• Output Example: "Invalid"
+  
+ANS:
+function checkFalsy(variable) {
+  if (!variable) {
+    return "Invalid";
+  }
+  return variable; 
+}
+
+*************************************************************************************************************************************************************************************************
+
+3. Use for loop to print all numbers between 1 and 10, skipping even numbers using continue 
+• Output Example:1, 3, 5, 7, 9
+
+ ANS:
+ let result = [];
+for (let i = 1; i <= 10; i++) {
+  if (i % 2 === 0) {
+    continue; 
+  }
+  result.push(i);
+}
+console.log(result.join(', '));
+
+************************************************************************************************************************************************************************************************
+
+4. Create an array of numbers and return only the even numbers using filter method. 
+• Input Example: [1, 2, 3, 4, 5]
+• Output Example: [2,4]
+
+ANS: 
+function getEvenNumbers(numbers) {
+  
+  const evenNumbers = numbers.filter(number => number % 2 === 0);
+  return evenNumbers;
+}
+
+
+const inputArray = [1, 2, 3, 4, 5];
+
+
+const outputArray = getEvenNumbers(inputArray);
+
+
+console.log(outputArray); // Expected output: [2, 4]
+
+***********************************************************************************************************************************************************************************************
+
+
+5. Use the spread operator to merge two arrays, then return the merged array. 
+• Input Example: [1, 2, 3], [4, 5, 6]
+• Output Example: [1, 2, 3, 4, 5, 6]
+
+ANS: 
+function mergeArrays(arr1, arr2) {
+  return [...arr1, ...arr2];
+}
+
+const array1 = [1, 2, 3];
+const array2 = [4, 5, 6];
+const mergedArray = mergeArrays(array1, array2);
+console.log(mergedArray); // Output: [1, 2, 3, 4, 5, 6]
+
+************************************************************************************************************************************************************************************************
+
+6. Use a switch statement to return the day of the week given a number (1 = Sunday ...., 7 = Saturday). 
+• Input Example: 2
+• Output Example: “Monday”
+
+ANS:
+function getDayOfWeek(dayNumber) {
+  let dayName;
+  switch (dayNumber) {
+    case 1:
+      dayName = "Sunday";
+      break;
+    case 2:
+      dayName = "Monday";
+      break;
+    case 3:
+      dayName = "Tuesday";
+      break;
+    case 4:
+      dayName = "Wednesday";
+      break;
+    case 5:
+      dayName = "Thursday";
+      break;
+    case 6:
+      dayName = "Friday";
+      break;
+    case 7:
+      dayName = "Saturday";
+      break;
+    default:
+      dayName = "Invalid day number. Please enter a number between 1 and 7.";
+  }
+  return dayName;
+}
+
+************************************************************************************************************************************************************************************************
+
+7. Create an array of strings and return their lengths using map method 
+• Input: ["a", "ab", "abc"]
+• Output Example: [1, 2, 3]
+
+ANS:
+const strings = ["a", "ab", "abc"];
+const lengths = strings.map(str => str.length);
+
+console.log(lengths);
+
+
+*******************************************************************************************************************************************************************************************
+
+
+8. Write a function that checks if a number is divisible by 3 and 5. 
+• Input Example: 15
+• Output Example: “Divisible by both”
+
+ANS:
+function checkDivisibility(number) {
+  if (number % 3 === 0 && number % 5 === 0) {
+    return "Divisible by both";
+  } else {
+    return "Not divisible by both";
+  }
+}
+
+
+*******************************************************************************************************************************************************************************************
+
+
+9. Write a function using arrow syntax to return the square of a number 
+• Input Example: 5
+• Output Example: 25
+
+ANS:
+const square = number => number * number;
+
+// Example usage:
+const inputNumber = 5;
+const outputNumber = square(inputNumber);
+console.log(outputNumber); // Output: 25
+
+
+*******************************************************************************************************************************************************************************************
+
+
+10.Write a function that destructures an object to extract values and returns a formatted string. (0.5 Grade)
+• Input Example: const person = {name: 'John', age: 25}
+• Output Example: 'John is 25 years old'
+
+ANS:
+function formatPersonInfo(person) {
+  const { name, age } = person;
+  return `${name} is ${age} years old`;
+}
+
+// Input Example:
+const person = { name: 'John', age: 25 };
+
+// Output Example:
+const formattedString = formatPersonInfo(person);
+console.log(formattedString); // Output: 'John is 25 years old'
+
+
+
+******************************************************************************************************************************************************************************************
+
+
+11.Write a function that accepts multiple parameters (two or more) and returns their sum. (0.5 Grade)
+• Input Example: 1, 2, 3, 4, 5
+• Output Example: 15
+
+ANS:
+function sumAllNumbers(...numbers) {
+  let total = 0;
+  for (const num of numbers) {
+    total += num;
+  }
+  return total;
+}
+
+// Input Example: 1, 2, 3, 4, 5
+// Output Example: 15
+console.log(sumAllNumbers(1, 2, 3, 4, 5));
+
+
+*****************************************************************************************************************************************************************************************
+
+
+12. Write a function that returns a promise which resolves after 3 seconds with a 'Success' message. (0.5 Grade)
+• Output Example: “Success”
+
+ANS:
+function createSuccessPromise() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve('Success');
+    }, 3000); 
+  });
+}
+
+// Example usage:
+createSuccessPromise()
+  .then((message) => {
+    console.log(message); 
+  })
+  .catch((error) => {
+    console.error('Promise rejected:', error);
+  });
+
+
+******************************************************************************************************************************************************************************************
+
+
+13. Write a function to find the largest number in an array. (0.5 Grade)
+• Input Example: [1, 3, 7, 2, 4]
+• Output Example: 7
+
+ANS:
+function findLargestNumberLoop(arr) {
+  if (arr.length === 0) {
+    return undefined; // Or throw an error, depending on desired behavior for empty arrays
+  }
+
+  let largestNum = arr[0]; // Initialize with the first element
+
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > largestNum) {
+      largestNum = arr[i];
+    }
+  }
+  return largestNum;
+}
+
+// Input Example:
+const numbers1 = [1, 3, 7, 2, 4];
+const result1 = findLargestNumberLoop(numbers1);
+console.log(result1); // Output: 7
+
+
+
+*****************************************************************************************************************************************************************************************
+
+
+14. Write a function that takes an object and returns an array containing only its keys. (0.5 Grade)
+• Input Example: name: "John", age: 30}
+• Output Example: ["name", "age"]
+
+ANS:
+function getObjectKeys(obj) {
+  return Object.keys(obj);
+}
+
+// Input Example:
+const myObject = { name: "John", age: 30 };
+
+// Output Example:
+const keysArray = getObjectKeys(myObject);
+console.log(keysArray); // Output: ["name", "age"]
+
+
+
+*****************************************************************************************************************************************************************************************
+
+
+
+15. Write a function that splits a string into an array of words based on spaces. (0.5 Grade)
+• Input: "The quick brown fox"
+• Output: ["The", "quick", "brown", "fox"]
+
+ANS:
+function splitStringIntoWords(inputString) {
+  
+  return inputString.split(" ");
+}
+
+// Example usage:
+const input = "The quick brown fox";
+const output = splitStringIntoWords(input);
+console.log(output); // Output: ["The", "quick", "brown", "fox"]
+
+
+****************************************************************************************************************************************************************************************
+
+Part2:
+
+1. What is the difference between forEach and for...of? When would you use each?
+
+ANS:
+for...of is a loop statement that works on any iterable object and allows the use of break and continue statements, making it ideal for general-purpose iteration and asynchronous operations. forEach is an array method that is more concise for simple array operations but does not allow breaking or continuing the loop and cannot be easily used with await.
+
+
+***************************************************************************************************************************************************************************************
+
+
+2. What is hoisting and what is the Temporal Dead Zone (TDZ)? Explain with examples.
+
+ANS:
+Hoisting is when JavaScript moves declarations to the top of their scope (global, function, or block).
+EX with Var:
+console.log(myVar); // Outputs: undefined
+var myVar = 10;
+console.log(myVar); // Outputs: 10
+
+Temporal Dead Zone  A block of code from the start of a scope until a let or const variable is declared and initialized.
+EX:
+{
+  console.log(myLet); // Throws ReferenceError: Cannot access 'myLet' before initialization
+  let myLet = 20;
+}
+
+
+
+************************************************************************************************************************************************************************************
+
+
+
+3. What are the main differences between == and ===?
+
+ANS:
+The main difference is that == compares two values, while === compares both the value and the data type. In languages like JavaScript, == will attempt to convert the types before comparing, whereas === will not and will return false if the types are different. 
+
+
+
+***********************************************************************************************************************************************************************************
+
+
+
+
+4. Explain how try-catch works and why it is important in async operations.
+
+ANS:
+try block: This block contains the code that is intended to run. If an error, or "exception," occurs within this block, the execution of the try block is immediately stopped.
+catch block: If an exception is thrown in the try block, control immediately shifts to the catch block. This block contains code designed to handle the error, such as logging the error, displaying an error message to the user, or attempting to recover from the error. The catch block typically receives the thrown exception object as an argument, providing details about the error. 
+finally block (optional): This block contains code that will always execute after the try and catch blocks, regardless of whether an exception was thrown or caught. It is commonly used for cleanup operations, such as closing file handles or releasing resources.
+
+
+
+*********************************************************************************************************************************************************************************
+
+
+
+5. What’s the difference between type conversion and coercion? Provide examples of each.
+
+ANS:
+
+Type conversion refers to the process of explicitly changing the type of a value, whereas coercion refers to the implicit type conversion that happens when JavaScript tries to perform an operation with values of different types.
